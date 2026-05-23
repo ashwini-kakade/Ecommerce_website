@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Cart</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* Navbar */
+
+.navbar{
+    width:100%;
+    background:#6a0dad;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* Title */
+
+.title{
+    text-align:center;
+    margin:30px 0;
+    color:#6a0dad;
+}
+
+/* Cart */
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.left img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.info h2{
+    margin-bottom:10px;
+}
+
+.price{
+    color:green;
+    font-size:20px;
+    margin-top:10px;
+}
+
+.buttons button{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+}
+
+.remove{
+    background:red;
+}
+
+.buy{
+    background:green;
+    margin-left:10px;
+}
+
+/* Total */
+
+.total-box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    margin-top:30px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.total-box h2{
+    margin-bottom:20px;
+}
+
+.checkout{
+    padding:12px 30px;
+    background:#6a0dad;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        Restyle Rewear
+
+    </div>
+
+    <div class="nav-links">
+
+        <a th:href="@{/dashboard}">Home</a>
+
+        <a th:href="@{/buy}">Buy</a>
+
+        <a th:href="@{/sell}">Sell</a>
+
+        <a th:href="@{/donate}">Donate</a>
+
+        <a th:href="@{/cart}">Cart</a>
+
+        <a th:href="@{/logout}">Logout</a>
+
+    </div>
+
+</div>
+
+<h1 class="title">
+
+Your Shopping Cart
+
+</h1>
+
+<div class="container">
+
+<div class="card"
+     th:each="item : ${cartItems}">
+
+    <div class="left">
+
+        <img th:src="${item.imageUrl}">
+
+        <div class="info">
+
+            <h2 th:text="${item.productName}">
+            </h2>
+
+            <p>
+                Quantity :
+                <span th:text="${item.quantity}">
+                </span>
+            </p>
+
+            <div class="price">
+
+                ₹ <span th:text="${item.price}">
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button class="remove">
+
+            Remove
+
+        </button>
+
+        <button class="buy">
+
+            Buy Now
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="total-box">
+
+    <h2>
+
+        Products Added Successfully
+
+    </h2>
+
+    <button class="checkout">
+
+        Proceed To Checkout
+
+    </button>
+
+</div>
+
+</div>
+
+</body>
+</html>

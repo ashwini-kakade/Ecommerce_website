@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Restyle Rewear</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* Navbar */
+
+.navbar{
+    width:100%;
+    background:#6a0dad;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* Hero Section */
+
+.hero{
+    height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(
+    rgba(0,0,0,0.5),
+    rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8');
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.hero a{
+    padding:15px 30px;
+    background:#6a0dad;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:20px;
+}
+
+.hero a:hover{
+    background:#520a9e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+    <div class="logo">
+
+        Restyle Rewear
+
+    </div>
+
+    <div class="nav-links">
+
+        <a th:href="@{/}">Home</a>
+
+        <a th:href="@{/buy}">Buy</a>
+
+        <a th:href="@{/sell}">Sell</a>
+
+        <a th:href="@{/donate}">Donate</a>
+
+        <a th:href="@{/login}">Login</a>
+
+        <a th:href="@{/register}">Register</a>
+
+    </div>
+
+</div>
+
+<!-- Hero Section -->
+
+<div class="hero">
+
+<h1>Restyle & Rewear</h1>
+
+<p>
+
+Buy, Sell & Donate Clothes Easily
+
+</p>
+
+<a th:href="@{/buy}">
+
+Explore Products
+
+</a>
+
+</div>
+
+</body>
+</html>

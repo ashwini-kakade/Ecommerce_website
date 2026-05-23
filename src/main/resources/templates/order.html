@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order</title>
+</head>
+<body>
+ <h2>Orders</h2>
+
+<button onclick="loadOrders()">Load Orders</button>
+
+<div id="orders"></div>
+
+<script>
+function loadOrders() {
+  fetch("http://localhost:8080/api/orders/all")
+    .then(res => res.json())
+    .then(data => {
+      let html = "";
+      data.forEach(o => {
+        html += `
+          <p>
+            Order ID: ${o.id} | Item: ${o.itemId} | Address: ${o.address} | Status: ${o.status}
+          </p>`;
+      });
+      document.getElementById("orders").innerHTML = html;
+    })
+    .catch(err => console.error(err));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard - Restyle Rewear</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* Navbar */
+
+.navbar{
+    width:100%;
+    background:#6a0dad;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#ffd700;
+}
+
+/* Hero Section */
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    font-size:42px;
+    color:#333;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+    color:#666;
+}
+
+/* Cards */
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    color:#333;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#666;
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 25px;
+    background:#6a0dad;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#520a9e;
+}
+
+/* Footer */
+
+.footer{
+    margin-top:60px;
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+
+    <div class="logo">
+        Restyle Rewear
+    </div>
+
+    <!-- Navbar Start -->
+
+<div class="navbar">
+
+    <div class="logo">
+        Restyle Rewear
+    </div>
+
+    <div class="nav-links">
+
+        <a th:href="@{/dashboard}">Home</a>
+
+        <a th:href="@{/buy}">Buy</a>
+
+        <a th:href="@{/sell}">Sell</a>
+
+        <a th:href="@{/donate}">Donate</a>
+
+        <a th:href="@{/add-product}">Add Product</a>
+
+        <a th:href="@{/cart}">Cart</a>
+
+        <a th:href="@{/login}">Login</a>
+
+        <a th:href="@{/register}">Register</a>
+
+        <a th:href="@{/logout}">Logout</a>
+
+    </div>
+
+</div>
+
+<!-- Navbar End -->
+
+</div>
+
+<!-- Hero Section -->
+
+<div class="hero">
+
+    <h1>Welcome to Restyle Rewear</h1>
+
+    <p>
+        Buy, Sell, Donate and Reuse Clothes Easily
+    </p>
+
+</div>
+
+<!-- Cards Section -->
+
+<div class="container">
+
+    <!-- Add Product -->
+
+    <div class="card">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png">
+
+        <h2>Add Product</h2>
+
+        <p>
+            Add your old fashion items and give them a new life.
+        </p>
+
+        <a th:href="@{/add-product}" class="btn">
+            Add Product
+        </a>
+
+    </div>
+
+    <!-- Buy Product -->
+
+    <div class="card">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+
+        <h2>Buy Product</h2>
+
+        <p>
+            Explore stylish second-hand clothes at affordable prices.
+        </p>
+
+        <a th:href="@{/buy}" class="btn">
+            Buy Now
+        </a>
+
+    </div>
+
+    <!-- Sell Product -->
+
+    <div class="card">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/2331/2331970.png">
+
+        <h2>Sell Product</h2>
+
+        <p>
+            Sell unused clothes and earn money from your wardrobe.
+        </p>
+
+        <a th:href="@{/sell}" class="btn">
+            Sell Now
+        </a>
+
+    </div>
+
+    <!-- Donate -->
+
+    <div class="card">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/1040/1040230.png">
+
+        <h2>Donate Clothes</h2>
+
+        <p>
+            Donate clothes to help people and support sustainability.
+        </p>
+
+        <a th:href="@{/donate}" class="btn">
+            Donate
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<div class="footer">
+
+    <p>
+        © 2026 Restyle Rewear | Sustainable Fashion Platform
+    </p>
+
+</div>
+
+</body>
+</html>

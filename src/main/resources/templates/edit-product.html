@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Edit Product</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+.container{
+    width:40%;
+    margin:auto;
+    margin-top:50px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h1{
+    text-align:center;
+    color:#6a0dad;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#6a0dad;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Edit Product</h1>
+
+<form th:action="@{/updateProduct}"
+      method="post">
+
+<input type="hidden"
+       name="id"
+       th:value="${product.id}">
+
+<label>Product Name</label>
+
+<input type="text"
+       name="productName"
+       th:value="${product.productName}">
+
+<label>Category</label>
+
+<input type="text"
+       name="category"
+       th:value="${product.category}">
+
+<label>Price</label>
+
+<input type="number"
+       name="price"
+       th:value="${product.price}">
+
+<label>Description</label>
+
+<textarea name="description"
+          th:text="${product.description}">
+</textarea>
+
+<label>Image URL</label>
+
+<input type="text"
+       name="imageUrl"
+       th:value="${product.imageUrl}">
+
+<button type="submit">
+
+Update Product
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
